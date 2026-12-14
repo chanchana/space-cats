@@ -1,0 +1,4 @@
+.DS_Store
+# source art, the game only uses assets/
+old-project/
+new-cats/

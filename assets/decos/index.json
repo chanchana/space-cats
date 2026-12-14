@@ -1,0 +1,11 @@
+[
+  {"id": "planet", "name": "Planet", "file": "planet.svg", "scale": 1.1},
+  {"id": "ringed_planet", "name": "Ringed Planet", "file": "ringed_planet.svg", "scale": 1.3},
+  {"id": "moon", "name": "Moon", "file": "moon.svg", "scale": 1},
+  {"id": "star", "name": "Star", "file": "star.svg", "scale": 0.6},
+  {"id": "rocket", "name": "Rocket", "file": "rocket.svg", "scale": 1.1},
+  {"id": "ufo", "name": "UFO", "file": "ufo.svg", "scale": 1.2},
+  {"id": "asteroid", "name": "Asteroid", "file": "asteroid.svg", "scale": 0.8},
+  {"id": "satellite", "name": "Satellite", "file": "satellite.svg", "scale": 1},
+  {"id": "fish", "name": "Space Fish", "file": "fish.svg", "scale": 0.8}
+]

@@ -1,0 +1,14 @@
+{
+  "name": "OIIA",
+  "frameSize": 512,
+  "scale": 1,
+  "body": [42, 140, 362, 266],
+  "animations": {
+    "idle": { "fps": 3, "frames": ["idle-1.png", "idle-2.png"], "bounds": [42, 142, 364, 264] },
+    "active": { "fps": 14, "frames": ["active-1.png", "active-2.png", "active-3.png", "active-4.png", "active-5.png", "active-6.png", "active-7.png"], "bounds": [38, 112, 370, 294] }
+  },
+  "states": {
+    "idle": { "animation": "idle", "movement": "still" },
+    "active": { "animation": "active", "movement": "wander", "speed": 2.6, "moveFor": [0.25, 0.7], "duration": 4 }
+  }
+}

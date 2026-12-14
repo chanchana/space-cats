@@ -1,0 +1,19 @@
+{
+  "name": "Cry Banana",
+  "frameSize": 512,
+  "scale": 1,
+  "body": [156, 56, 200, 394],
+  "animations": {
+    "idle": { "fps": 6, "frames": ["idle-1.png", "idle-2.png", "idle-3.png", "idle-2.png"], "bounds": [156, 56, 200, 394] },
+    "walk": { "fps": 9, "frames": ["idle-1.png", "walk-1.png", "walk-2.png", "walk-1.png"], "bounds": [156, 56, 200, 396] },
+    "active": {
+      "fps": 10,
+      "frames": ["active-1.png", "active-2.png", "active-3.png", "active-4.png", "active-5.png", "active-6.png", "active-7.png", "active-8.png", "active-9.png", "active-10.png", "active-11.png", "active-12.png"],
+      "bounds": [4, 56, 504, 402]
+    }
+  },
+  "states": {
+    "idle": { "animation": "walk", "movement": "wander", "speed": 0.35, "moveFor": [2, 5], "restFor": [0.4, 1.2], "restAnimation": "idle" },
+    "active": { "animation": "active", "movement": "still", "duration": 2.4 }
+  }
+}

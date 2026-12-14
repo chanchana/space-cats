@@ -1,0 +1,196 @@
+* { box-sizing: border-box; }
+
+/* Monochrome only. Light is the default. */
+:root {
+  color-scheme: light;
+  --bg: #e4e4e4;
+  --panel: #d2d2d2;
+  --surface: #ededed;
+  --hover: #fafafa;
+  --text: #222222;
+  --line: #00000030;
+  --star: #8c8c8c;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1c1c1c;
+  --panel: #2b2b2b;
+  --surface: #383838;
+  --hover: #474747;
+  --text: #ececec;
+  --line: #ffffff38;
+  --star: #cfcfcf;
+}
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  font: 600 14px/1.3 ui-rounded, "Nunito", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+#space {
+  position: fixed;
+  top: 0;
+  left: 0;
+  touch-action: none;
+}
+
+.btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.btn:hover { background: var(--hover); }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+.btn.danger { border-color: var(--text); }
+#theme-btn { padding: 0; font-size: 20px; }
+
+.palette {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: var(--panel);
+}
+
+.palette-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 6px 8px 0;
+}
+.palette-tabs { display: flex; gap: 4px; }
+
+.palette-tab, .palette-toggle {
+  min-height: 36px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.palette-tab[aria-selected="true"] { background: var(--text); color: var(--bg); }
+.palette-toggle { margin-left: auto; }
+
+.palette-settings {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 60px; /* fixed, so the space above never jumps */
+  padding: 0 10px;
+  border-top: 2px solid var(--line);
+}
+.hint {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 12px;
+  opacity: .7;
+}
+
+/* Collapsed: nothing but the Show button, in the bottom right corner. */
+.palette.collapsed {
+  left: auto;
+  right: calc(10px + env(safe-area-inset-right));
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  padding: 0;
+  border-radius: 999px;
+}
+.palette.collapsed .palette-head { padding: 0; }
+.palette.collapsed .palette-toggle { min-height: 44px; }
+.palette.collapsed .palette-tabs,
+.palette.collapsed .palette-body,
+.palette.collapsed .palette-settings,
+.palette.collapsed .edit-tools { display: none; }
+
+.palette-body { width: 100%; }
+
+.palette-items {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px;
+  /* "safe" keeps the first item reachable when the row overflows */
+  justify-content: safe center;
+}
+
+.palette-item {
+  flex: 0 0 auto;
+  width: 78px;
+  min-height: 96px; /* same height in both palettes */
+  padding: 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: inherit;
+  font: 600 11px/1.2 inherit;
+  cursor: grab;
+  /* sideways swipes scroll the row; dragging upwards places the item */
+  touch-action: pan-x;
+}
+.palette-item canvas { width: 56px; height: 56px; pointer-events: none; }
+
+.drag-ghost {
+  position: fixed;
+  width: 96px;
+  height: 96px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: .9;
+  z-index: 10;
+}
+
+/* Floats just above the panel while editing. */
+.edit-tools {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--panel);
+  white-space: nowrap;
+}
+.edit-tools .btn { font-size: 20px; }
+
+@media (max-width: 600px) {
+  .palette-items { justify-content: flex-start; }
+  .palette-item { width: 68px; min-height: 88px; }
+  .palette-item canvas { width: 48px; height: 48px; }
+}
+
+@media (max-height: 500px) {
+  .palette-item { min-height: 0; }
+  .palette-item span { display: none; }
+  .palette-item canvas { width: 40px; height: 40px; }
+  .palette-items { padding: 6px; }
+}

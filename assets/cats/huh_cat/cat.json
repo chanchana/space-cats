@@ -1,0 +1,14 @@
+{
+  "name": "Huh Cat",
+  "frameSize": 512,
+  "scale": 1,
+  "body": [66, 112, 292, 360],
+  "animations": {
+    "idle": { "fps": 3, "frames": ["idle-1.png", "idle-2.png"], "bounds": [72, 106, 286, 364] },
+    "active": { "fps": 6, "frames": ["active-1.png", "active-2.png", "active-3.png", "active-4.png", "active-5.png", "active-6.png"], "bounds": [60, 106, 302, 368] }
+  },
+  "states": {
+    "idle": { "animation": "idle", "movement": "still" },
+    "active": { "animation": "active", "movement": "still", "duration": 2 }
+  }
+}
