@@ -1,0 +1,30 @@
+{
+  "name": "Flower",
+  "frameSize": 512,
+  "scale": 1,
+  "body": [
+    201,
+    166,
+    180,
+    176
+  ],
+  "animations": {
+    "idle": {
+      "fps": 4,
+      "frames": [
+        "flower-1.png",
+        "flower-2.png",
+        "flower-3.png",
+        "flower-4.png",
+        "flower-3.png",
+        "flower-2.png"
+      ],
+      "bounds": [
+        201,
+        166,
+        180,
+        176
+      ]
+    }
+  }
+}

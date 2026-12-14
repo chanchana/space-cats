@@ -19,7 +19,7 @@ export class World {
     this.time = 0;
     this.editing = false;
     this.selected = null;
-    this.colors = { star: '#999', line: '#999', ink: '#222', bg: '#eee' }; // set by the theme
+    this.colors = { star: '#999', line: '#999', ink: '#eee', bg: '#222', glow: '#fffc' }; // set by the theme
   }
 
   // width/height: the whole canvas. floor: the lowest point entities may reach.
@@ -101,9 +101,8 @@ export class World {
   update(dt) {
     this.time += dt;
     if (this.editing) return;
-    const cats = this.entities.filter((e) => e.kind === 'cat');
-    for (const cat of cats) cat.update(dt, this.width, this.height);
-    this.collide(cats);
+    for (const e of this.entities) e.update(dt, this.width, this.height);
+    this.collide(this.entities.filter((e) => e.kind === 'cat'));
     for (const fx of this.effects) fx.age += dt;
     this.effects = this.effects.filter((fx) => fx.age < 0.6);
   }
@@ -169,7 +168,14 @@ export class World {
     }
     ctx.globalAlpha = 1;
 
-    for (const e of this.drawOrder()) e.draw(ctx);
+    for (const e of this.drawOrder()) {
+      // Cats are white and stand out already; decos need the glow.
+      ctx.shadowColor = e.kind === 'deco' ? this.colors.glow : 'transparent';
+      ctx.shadowBlur = e.kind === 'deco' ? 8 : 0;
+      e.draw(ctx);
+    }
+    ctx.shadowColor = 'transparent';
+    ctx.shadowBlur = 0;
 
     ctx.textAlign = 'center';
     ctx.font = '800 18px ui-rounded, system-ui, sans-serif';

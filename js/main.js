@@ -15,11 +15,11 @@ async function main() {
 
   const save = () => {
     if (!palette) return; // still loading
-    writeSave({ theme: theme.name, paletteCollapsed: palette.collapsed, paletteTab: palette.tab, items: world.serialize() });
+    writeSave({ themeChoice: theme.choice, paletteCollapsed: palette.collapsed, paletteTab: palette.tab, items: world.serialize() });
   };
 
-  // Applied before the assets load, so a dark scene does not flash light.
-  const theme = createTheme({ initial: saved?.theme, onChange: save });
+  // Applied before the assets load, so the theme does not flash while loading.
+  const theme = createTheme({ initial: saved?.themeChoice, onChange: save });
 
   const catalog = await loadCatalog();
   world = new World(document.getElementById('space'), catalog);

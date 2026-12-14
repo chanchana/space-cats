@@ -16,22 +16,19 @@ function image(path) {
   });
 }
 
-async function loadCat(id) {
-  const def = await json(`cats/${id}/cat.json`);
+// Cats and decos share one layout: <kind>s/<id>/<kind>.json plus PNG frames.
+async function loadSprite(kind, id) {
+  const dir = `${kind}s/${id}`;
+  const def = await json(`${dir}/${kind}.json`);
   const cache = new Map();
   const load = (file) => {
-    if (!cache.has(file)) cache.set(file, image(`cats/${id}/${file}`));
+    if (!cache.has(file)) cache.set(file, image(`${dir}/${file}`));
     return cache.get(file);
   };
   await Promise.all(Object.values(def.animations).map(async (anim) => {
     anim.images = await Promise.all(anim.frames.map(load));
   }));
-  return { ...def, id, kind: 'cat', thumb: def.animations.idle.images[0], crop: def.body };
-}
-
-async function loadDeco(def) {
-  const img = await image(`decos/${def.file}`);
-  return { ...def, kind: 'deco', thumb: img, crop: null };
+  return { ...def, id, kind, thumb: def.animations.idle.images[0], crop: def.body };
 }
 
 // A broken entry is skipped so that one bad asset does not stop the game.
@@ -45,8 +42,12 @@ async function loadAll(list, loader) {
   return map;
 }
 
+async function loadKind(kind) {
+  const ids = await json(`${kind}s/index.json`);
+  return loadAll(ids, (id) => loadSprite(kind, id));
+}
+
 export async function loadCatalog() {
-  const [catIds, decoDefs] = await Promise.all([json('cats/index.json'), json('decos/index.json')]);
-  const [cat, deco] = await Promise.all([loadAll(catIds, loadCat), loadAll(decoDefs, loadDeco)]);
+  const [cat, deco] = await Promise.all([loadKind('cat'), loadKind('deco')]);
   return { cat, deco };
 }

@@ -1,4 +1,6 @@
 .DS_Store
-# source art, the game only uses assets/
+# source art and drop folders, the game only uses assets/
 old-project/
 new-cats/
+new-decos/
+__pycache__/

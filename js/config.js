@@ -6,7 +6,6 @@ export const CONFIG = {
   spriteRatio: 0.28,
   spriteMin: 110,
   spriteMax: 210,
-  decoRatio: 0.65, // decos relative to a cat frame
 
   minScale: 0.5,
   maxScale: 2,
@@ -19,11 +18,11 @@ export const CONFIG = {
 
   // Shown on the first visit only. x and y are fractions of the screen.
   starterScene: [
-    { kind: 'deco', type: 'ringed_planet', x: 0.18, y: 0.22 },
-    { kind: 'deco', type: 'moon', x: 0.82, y: 0.28 },
-    { kind: 'deco', type: 'star', x: 0.55, y: 0.14 },
-    { kind: 'cat', type: 'cry_banana', x: 0.22, y: 0.62 },
-    { kind: 'cat', type: 'huh_cat', x: 0.55, y: 0.5 },
-    { kind: 'cat', type: 'oiia', x: 0.8, y: 0.66 },
+    { kind: 'deco', type: 'moon', x: 0.82, y: 0.22 },
+    { kind: 'deco', type: 'flower', x: 0.14, y: 0.8 },
+    { kind: 'deco', type: 'flower', x: 0.62, y: 0.86, flip: true },
+    { kind: 'cat', type: 'cry_banana', x: 0.22, y: 0.55 },
+    { kind: 'cat', type: 'huh_cat', x: 0.52, y: 0.4 },
+    { kind: 'cat', type: 'oiia', x: 0.78, y: 0.64 },
   ],
 };

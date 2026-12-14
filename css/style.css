@@ -1,17 +1,7 @@
 * { box-sizing: border-box; }
 
-/* Monochrome only. Light is the default. */
+/* Monochrome only. Dark is the default. */
 :root {
-  color-scheme: light;
-  --bg: #e4e4e4;
-  --panel: #d2d2d2;
-  --surface: #ededed;
-  --hover: #fafafa;
-  --text: #222222;
-  --line: #00000030;
-  --star: #8c8c8c;
-}
-:root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #1c1c1c;
   --panel: #2b2b2b;
@@ -20,6 +10,18 @@
   --text: #ececec;
   --line: #ffffff38;
   --star: #cfcfcf;
+  --glow: #ffffffcc; /* keeps dark line art visible */
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #e4e4e4;
+  --panel: #d2d2d2;
+  --surface: #ededed;
+  --hover: #fafafa;
+  --text: #222222;
+  --line: #00000030;
+  --star: #8c8c8c;
+  --glow: transparent;
 }
 [hidden] { display: none !important; }
 
@@ -139,23 +141,20 @@ body {
 
 .palette-item {
   flex: 0 0 auto;
-  width: 78px;
-  min-height: 96px; /* same height in both palettes */
-  padding: 6px 4px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  display: grid;
+  place-items: center;
   border: 2px solid var(--line);
   border-radius: 14px;
   background: var(--surface);
-  color: inherit;
-  font: 600 11px/1.2 inherit;
   cursor: grab;
   /* sideways swipes scroll the row; dragging upwards places the item */
   touch-action: pan-x;
 }
 .palette-item canvas { width: 56px; height: 56px; pointer-events: none; }
+#palette-deco canvas { filter: drop-shadow(0 0 2px var(--glow)); }
 
 .drag-ghost {
   position: fixed;
@@ -184,13 +183,12 @@ body {
 
 @media (max-width: 600px) {
   .palette-items { justify-content: flex-start; }
-  .palette-item { width: 68px; min-height: 88px; }
+  .palette-item { width: 64px; height: 64px; }
   .palette-item canvas { width: 48px; height: 48px; }
 }
 
 @media (max-height: 500px) {
-  .palette-item { min-height: 0; }
-  .palette-item span { display: none; }
+  .palette-item { width: 52px; height: 52px; }
   .palette-item canvas { width: 40px; height: 40px; }
   .palette-items { padding: 6px; }
 }

@@ -65,9 +65,8 @@ function item(def, onPlace, palette) {
   button.type = 'button';
   button.className = 'palette-item';
   button.dataset.id = def.id;
-  const label = document.createElement('span');
-  label.textContent = def.name;
-  button.append(thumbnail(def), label);
+  button.setAttribute('aria-label', def.name); // pictures only, still named for screen readers
+  button.append(thumbnail(def));
 
   let drag = null;
   let dragged = false;

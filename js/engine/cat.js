@@ -7,7 +7,6 @@ export class Cat extends Entity {
     super(def, options);
     this.vx = this.vy = 0; // own walking
     this.kx = this.ky = 0; // knockback from bumps
-    this.px = 0;
     this.calm = 1;         // no bump triggers right after spawning
     this.setState('idle');
   }
@@ -85,36 +84,9 @@ export class Cat extends Entity {
     this.keepInside(width, height);
   }
 
-  // Converts a [x, y, w, h] rectangle in frame pixels to screen space.
-  // (x, y) of the cat is the centre of def.body, and flipping mirrors around it.
-  toScreen([x, y, w, h]) {
-    const [bx, by, bw, bh] = this.def.body;
-    const s = this.px / this.def.frameSize;
-    let left = (x - (bx + bw / 2)) * s;
-    let right = left + w * s;
-    if (this.flip) [left, right] = [-right, -left];
-    const top = (y - (by + bh / 2)) * s;
-    return { left: this.x + left, right: this.x + right, top: this.y + top, bottom: this.y + top + h * s };
-  }
-
-  hitBox() { return this.toScreen(this.def.body); }
-  visualBox() { return this.toScreen(this.animation.bounds ?? this.def.body); }
-
   // Circle used for cat-to-cat collisions.
   get radius() {
     const [, , w, h] = this.def.body;
     return clamp((w + h) / 4, 0, this.def.frameSize / 2) * 0.85 * (this.px / this.def.frameSize);
-  }
-
-  draw(ctx) {
-    const { images, fps } = this.animation;
-    const img = images[Math.floor(this.animTime * fps) % images.length];
-    const [bx, by, bw, bh] = this.def.body;
-    const s = this.px / this.def.frameSize;
-    ctx.save();
-    ctx.translate(this.x, this.y);
-    if (this.flip) ctx.scale(-1, 1);
-    ctx.drawImage(img, -(bx + bw / 2) * s, -(by + bh / 2) * s, this.px, this.px);
-    ctx.restore();
   }
 }

@@ -1,0 +1,26 @@
+{
+  "name": "Moon",
+  "frameSize": 512,
+  "scale": 1,
+  "body": [
+    159,
+    97,
+    180,
+    240
+  ],
+  "animations": {
+    "idle": {
+      "fps": 2,
+      "frames": [
+        "moon-1.png",
+        "moon-2.png"
+      ],
+      "bounds": [
+        159,
+        97,
+        180,
+        240
+      ]
+    }
+  }
+}
